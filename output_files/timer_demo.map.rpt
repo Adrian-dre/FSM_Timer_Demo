@@ -1,5 +1,5 @@
-Analysis & Elaboration report for timer_demo
-Mon May 11 14:56:10 2026
+Analysis & Synthesis report for timer_demo
+Thu May 14 11:48:57 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -7,10 +7,18 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 ; Table of Contents ;
 ---------------------
   1. Legal Notice
-  2. Analysis & Elaboration Summary
-  3. Parallel Compilation
-  4. Analysis & Elaboration Settings
-  5. Analysis & Elaboration Messages
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |top_seq_timer|timer_demo:timer_demo|pre
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: clk_div:clk_div_ins
+ 13. Analysis & Synthesis Messages
 
 
 
@@ -34,40 +42,28 @@ on the Quartus Prime software download page.
 
 
 
-+---------------------------------------------------------------------------------+
-; Analysis & Elaboration Summary                                                  ;
-+-------------------------------+-------------------------------------------------+
-; Analysis & Elaboration Status ; Failed - Mon May 11 14:56:10 2026               ;
-; Quartus Prime Version         ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
-; Revision Name                 ; timer_demo                                      ;
-; Top-level Entity Name         ; timer_demo                                      ;
-; Family                        ; MAX II                                          ;
-+-------------------------------+-------------------------------------------------+
-
-
-+------------------------------------------+
-; Parallel Compilation                     ;
-+----------------------------+-------------+
-; Processors                 ; Number      ;
-+----------------------------+-------------+
-; Number detected on machine ; 12          ;
-; Maximum allowed            ; 12          ;
-;                            ;             ;
-; Average used               ; 1.00        ;
-; Maximum used               ; 1           ;
-;                            ;             ;
-; Usage by Processor         ; % Time Used ;
-;     Processor 1            ; 100.0%      ;
-+----------------------------+-------------+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++-----------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Thu May 14 11:48:57 2026           ;
+; Quartus Prime Version       ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name               ; timer_demo                                      ;
+; Top-level Entity Name       ; top_seq_timer                                   ;
+; Family                      ; MAX II                                          ;
+; Total logic elements        ; 106                                             ;
+; Total pins                  ; 19                                              ;
+; Total virtual pins          ; 0                                               ;
+; UFM blocks                  ; 0 / 1 ( 0 % )                                   ;
++-----------------------------+-------------------------------------------------+
 
 
 +------------------------------------------------------------------------------------------------------------+
-; Analysis & Elaboration Settings                                                                            ;
+; Analysis & Synthesis Settings                                                                              ;
 +------------------------------------------------------------------+--------------------+--------------------+
 ; Option                                                           ; Setting            ; Default Value      ;
 +------------------------------------------------------------------+--------------------+--------------------+
 ; Device                                                           ; EPM240T100C5       ;                    ;
-; Top-level entity name                                            ; timer_demo         ; timer_demo         ;
+; Top-level entity name                                            ; top_seq_timer      ; timer_demo         ;
 ; Family name                                                      ; MAX II             ; Cyclone V          ;
 ; Use smart compilation                                            ; Off                ; Off                ;
 ; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
@@ -132,27 +128,180 @@ on the Quartus Prime software download page.
 +------------------------------------------------------------------+--------------------+--------------------+
 
 
-+---------------------------------+
-; Analysis & Elaboration Messages ;
-+---------------------------------+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                             ;
++----------------------------------+-----------------+------------------------+--------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path               ; Library ;
++----------------------------------+-----------------+------------------------+--------------------------------------------+---------+
+; timer_demo.v                     ; yes             ; User Verilog HDL File  ; C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v    ;         ;
+; top_seq_timer.v                  ; yes             ; User Verilog HDL File  ; C:/FSM_Demo/FSM_Timer_Demo/top_seq_timer.v ;         ;
+; clk_div.v                        ; yes             ; User Verilog HDL File  ; C:/FSM_Demo/FSM_Timer_Demo/clk_div.v       ;         ;
+; 7seg.v                           ; yes             ; User Verilog HDL File  ; C:/FSM_Demo/FSM_Timer_Demo/7seg.v          ;         ;
++----------------------------------+-----------------+------------------------+--------------------------------------------+---------+
+
+
++------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary          ;
++---------------------------------------------+--------+
+; Resource                                    ; Usage  ;
++---------------------------------------------+--------+
+; Total logic elements                        ; 106    ;
+;     -- Combinational with no register       ; 64     ;
+;     -- Register only                        ; 23     ;
+;     -- Combinational with a register        ; 19     ;
+;                                             ;        ;
+; Logic element usage by number of LUT inputs ;        ;
+;     -- 4 input functions                    ; 27     ;
+;     -- 3 input functions                    ; 5      ;
+;     -- 2 input functions                    ; 48     ;
+;     -- 1 input functions                    ; 3      ;
+;     -- 0 input functions                    ; 0      ;
+;                                             ;        ;
+; Logic elements by mode                      ;        ;
+;     -- normal mode                          ; 75     ;
+;     -- arithmetic mode                      ; 31     ;
+;     -- qfbk mode                            ; 0      ;
+;     -- register cascade mode                ; 0      ;
+;     -- synchronous clear/load mode          ; 0      ;
+;     -- asynchronous clear/load mode         ; 8      ;
+;                                             ;        ;
+; Total registers                             ; 42     ;
+; Total logic cells in carry chains           ; 32     ;
+; I/O pins                                    ; 19     ;
+; Maximum fan-out node                        ; clk_in ;
+; Maximum fan-out                             ; 34     ;
+; Total fan-out                               ; 316    ;
+; Average fan-out                             ; 2.53   ;
++---------------------------------------------+--------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                   ;
++----------------------------+-------------+--------------+------------+------+--------------+--------------+-------------------+------------------+-----------------+------------+--------------------------------------+---------------+--------------+
+; Compilation Hierarchy Node ; Logic Cells ; LC Registers ; UFM Blocks ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Packed LCs ; Full Hierarchy Name                  ; Entity Name   ; Library Name ;
++----------------------------+-------------+--------------+------------+------+--------------+--------------+-------------------+------------------+-----------------+------------+--------------------------------------+---------------+--------------+
+; |top_seq_timer             ; 106 (0)     ; 42           ; 0          ; 19   ; 0            ; 64 (0)       ; 23 (0)            ; 19 (0)           ; 32 (0)          ; 0 (0)      ; |top_seq_timer                       ; top_seq_timer ; work         ;
+;    |bcd_7seg:seg_state|    ; 3 (3)       ; 0            ; 0          ; 0    ; 0            ; 3 (3)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; 0 (0)      ; |top_seq_timer|bcd_7seg:seg_state    ; bcd_7seg      ; work         ;
+;    |bcd_7seg:seg_timer|    ; 7 (7)       ; 0            ; 0          ; 0    ; 0            ; 7 (7)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; 0 (0)      ; |top_seq_timer|bcd_7seg:seg_timer    ; bcd_7seg      ; work         ;
+;    |clk_div:clk_div_ins|   ; 77 (77)     ; 34           ; 0          ; 0    ; 0            ; 43 (43)      ; 22 (22)           ; 12 (12)          ; 32 (32)         ; 0 (0)      ; |top_seq_timer|clk_div:clk_div_ins   ; clk_div       ; work         ;
+;    |timer_demo:timer_demo| ; 19 (19)     ; 8            ; 0          ; 0    ; 0            ; 11 (11)      ; 1 (1)             ; 7 (7)            ; 0 (0)           ; 0 (0)      ; |top_seq_timer|timer_demo:timer_demo ; timer_demo    ; work         ;
++----------------------------+-------------+--------------+------------+------+--------------+--------------+-------------------+------------------+-----------------+------------+--------------------------------------+---------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------+
+; State Machine - |top_seq_timer|timer_demo:timer_demo|pre ;
++--------+--------+--------+--------+----------------------+
+; Name   ; pre.S3 ; pre.S2 ; pre.S1 ; pre.S0               ;
++--------+--------+--------+--------+----------------------+
+; pre.S0 ; 0      ; 0      ; 0      ; 0                    ;
+; pre.S1 ; 0      ; 0      ; 1      ; 1                    ;
+; pre.S2 ; 0      ; 1      ; 0      ; 1                    ;
+; pre.S3 ; 1      ; 0      ; 0      ; 1                    ;
++--------+--------+--------+--------+----------------------+
+
+
++------------------------------------------------------------+
+; Registers Removed During Synthesis                         ;
++---------------------------------------+--------------------+
+; Register name                         ; Reason for Removal ;
++---------------------------------------+--------------------+
+; timer_demo:timer_demo|pre~4           ; Lost fanout        ;
+; timer_demo:timer_demo|pre~5           ; Lost fanout        ;
+; timer_demo:timer_demo|pre~6           ; Lost fanout        ;
+; timer_demo:timer_demo|pre~7           ; Lost fanout        ;
+; Total Number of Removed Registers = 4 ;                    ;
++---------------------------------------+--------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 42    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 8     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 6     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------+
+; 6:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |top_seq_timer|timer_demo:timer_demo|t[3] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------+
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: clk_div:clk_div_ins ;
++----------------+----------+--------------------------------------+
+; Parameter Name ; Value    ; Type                                 ;
++----------------+----------+--------------------------------------+
+; FREQ_IN        ; 50000000 ; Signed Integer                       ;
+; PERIOD_OUT     ; 3        ; Signed Integer                       ;
++----------------+----------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
 Info: *******************************************************************
-Info: Running Quartus Prime Analysis & Elaboration
+Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Mon May 11 14:55:59 2026
-Info: Command: quartus_map --read_settings_files=on --write_settings_files=off timer_demo -c timer_demo --analysis_and_elaboration
+    Info: Processing started: Thu May 14 11:48:46 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off timer_demo -c timer_demo
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
-Error (10170): Verilog HDL syntax error at timer_demo.v(24) near text: "input";  expecting ";". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 24
-Error (10170): Verilog HDL syntax error at timer_demo.v(53) near text: "S1";  expecting "(". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 53
-Error (10170): Verilog HDL syntax error at timer_demo.v(55) near text: "t";  expecting ";". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 55
-Error (10170): Verilog HDL syntax error at timer_demo.v(56) near text: "else";  expecting ";". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 56
-Error (10170): Verilog HDL syntax error at timer_demo.v(57) near text: "end";  expecting ";". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 57
-Error (10112): Ignored design unit "timer_demo" at timer_demo.v(20) due to previous errors File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 20
-Info (12021): Found 0 design units, including 0 entities, in source file timer_demo.v
-Error: Quartus Prime Analysis & Elaboration was unsuccessful. 6 errors, 1 warning
-    Error: Peak virtual memory: 4724 megabytes
-    Error: Processing ended: Mon May 11 14:56:10 2026
-    Error: Elapsed time: 00:00:11
-    Error: Total CPU time (on all processors): 00:00:27
+Info (12021): Found 1 design units, including 1 entities, in source file timer_demo.v
+    Info (12023): Found entity 1: timer_demo File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 15
+Info (12021): Found 1 design units, including 1 entities, in source file top_seq_timer.v
+    Info (12023): Found entity 1: top_seq_timer File: C:/FSM_Demo/FSM_Timer_Demo/top_seq_timer.v Line: 16
+Info (12021): Found 1 design units, including 1 entities, in source file clk_div.v
+    Info (12023): Found entity 1: clk_div File: C:/FSM_Demo/FSM_Timer_Demo/clk_div.v Line: 17
+Info (12021): Found 1 design units, including 1 entities, in source file 7seg.v
+    Info (12023): Found entity 1: bcd_7seg File: C:/FSM_Demo/FSM_Timer_Demo/7seg.v Line: 14
+Info (12127): Elaborating entity "top_seq_timer" for the top level hierarchy
+Info (12128): Elaborating entity "timer_demo" for hierarchy "timer_demo:timer_demo" File: C:/FSM_Demo/FSM_Timer_Demo/top_seq_timer.v Line: 41
+Warning (10230): Verilog HDL assignment warning at timer_demo.v(65): truncated value with size 32 to match size of target (4) File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 65
+Warning (10230): Verilog HDL assignment warning at timer_demo.v(72): truncated value with size 32 to match size of target (4) File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 72
+Warning (10230): Verilog HDL assignment warning at timer_demo.v(79): truncated value with size 32 to match size of target (4) File: C:/FSM_Demo/FSM_Timer_Demo/timer_demo.v Line: 79
+Info (12128): Elaborating entity "bcd_7seg" for hierarchy "bcd_7seg:seg_timer" File: C:/FSM_Demo/FSM_Timer_Demo/top_seq_timer.v Line: 47
+Info (12128): Elaborating entity "clk_div" for hierarchy "clk_div:clk_div_ins" File: C:/FSM_Demo/FSM_Timer_Demo/top_seq_timer.v Line: 60
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "leds_state[1]" is stuck at VCC File: C:/FSM_Demo/FSM_Timer_Demo/top_seq_timer.v Line: 24
+Info (17049): 4 registers lost all their fanouts during netlist optimizations.
+Info (21057): Implemented 125 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 3 input pins
+    Info (21059): Implemented 16 output pins
+    Info (21061): Implemented 106 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 4747 megabytes
+    Info: Processing ended: Thu May 14 11:48:57 2026
+    Info: Elapsed time: 00:00:11
+    Info: Total CPU time (on all processors): 00:00:27
 
 
